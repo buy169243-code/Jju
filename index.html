@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#092b27">
+  <title>الهُدى | رفيقك إلى الطمأنينة</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <button id="menu-toggle" class="menu-toggle" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+    <a class="brand" href="/"><span class="brand-mark">☪</span><span>الهُدى<small>رفيقك إلى الطمأنينة</small></span></a>
+    <div class="account">
+      <span id="user-label">زائر</span>
+      <button id="login-open" class="btn btn-outline">تسجيل الدخول</button>
+      <button id="logout" class="btn btn-outline hidden">خروج</button>
+    </div>
+  </header>
+  <nav id="site-menu" class="site-menu" aria-hidden="true">
+    <div class="menu-head"><strong>أقسام الهُدى</strong><button id="menu-close" aria-label="إغلاق القائمة">×</button></div>
+    <a href="/" data-route="home">⌂ <span>الرئيسية</span></a>
+    <a href="/quran" data-route="quran">۞ <span>القرآن الكريم</span></a>
+    <a href="/adhkar" data-route="adhkar">❋ <span>الأذكار</span></a>
+    <a href="/duaa" data-route="duaa">♡ <span>الأدعية</span></a>
+    <a href="/prayer" data-route="prayer">☀ <span>المحافظة على الصلاة</span></a>
+    <a href="/tasbeeh" data-route="tasbeeh">◉ <span>السبحة الإلكترونية</span></a>
+    <a href="/points" data-route="points">⭐ <span>استخدامات النقاط</span></a>
+    <a href="/leaderboard" data-route="leaderboard">♛ <span>ترتيب المتصدرين</span></a>
+    <a href="/login" data-route="login">♙ <span>تسجيل الدخول</span></a>
+  </nav>
+  <div id="menu-backdrop" class="menu-backdrop"></div>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</span>
+        <h1>خطوة أقرب إلى الله،<br><em>كل يوم.</em></h1>
+        <p>مساحتك اليومية للذكر والصلاة والقرآن. ابدأ بخطوة صغيرة، وداوم عليها.</p>
+        <a href="/prayer" data-route="prayer" class="btn btn-primary">ابدأ يومك <span>←</span></a>
+      </div>
+      <div class="hero-art"><div class="moon">☾</div><div class="arch"></div><div class="star s1">✦</div><div class="star s2">✧</div><div class="hero-quote">وَاذْكُر رَّبَّكَ كَثِيرًا</div></div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card"><span>⭐</span><div><small>إجمالي نقاطك</small><strong id="points">0</strong></div></article>
+      <article class="stat-card"><span>🔥</span><div><small>أيام الاستمرار</small><strong id="streak">0</strong></div></article>
+      <article class="stat-card"><span>☀️</span><div><small>إنجاز صلوات اليوم</small><strong id="prayer-count">0 / 5</strong></div></article>
+    </section>
+
+    <section id="prayers" class="section">
+      <div class="section-heading"><div><span class="eyebrow">ثبّت قلبك</span><h2>المحافظة على الصلاة</h2></div><span class="date-pill" id="today"></span></div>
+      <p class="muted">تُفتح علامة الصلاة بعد دخول وقتها وفق مدينتك، ولا تُحتسب قبل موعدها.</p>
+      <div class="panel location-panel">
+        <h3>📍 موقعك ومواقيت الصلاة</h3>
+        <div class="location-fields">
+          <label>الدولة<input id="country-input" placeholder="مصر" value="مصر"></label>
+          <label>الإقليم / المحافظة<input id="region-input" placeholder="القاهرة"></label>
+          <label>المدينة<input id="city-input" placeholder="القاهرة" value="القاهرة"></label>
+        </div>
+        <button id="save-location" class="btn btn-outline">حفظ الموقع وجلب المواقيت</button>
+        <p id="prayer-location-status" class="muted">اختر مدينتك لحساب المواقيت بدقة.</p>
+        <div id="prayer-times" class="prayer-times"></div>
+      </div>
+      <div class="prayer-grid" id="prayer-list"></div>
+      <div class="progress-wrap"><div class="progress-label"><span>إنجاز اليوم</span><strong id="progress-label">0%</strong></div><div class="progress"><i id="progress-bar"></i></div></div>
+    </section>
+
+    <section class="two-col">
+      <article class="panel" id="azkar">
+        <div class="section-heading"><div><span class="eyebrow">نور يومك</span><h2>الأذكار</h2></div><span class="panel-icon">❋</span></div>
+        <div class="tabs"><button class="tab active" data-kind="morning">أذكار الصباح</button><button class="tab" data-kind="evening">أذكار المساء</button></div>
+        <div id="azkar-content" class="azkar-content"></div>
+      </article>
+      <article class="panel tasbeeh-panel">
+        <div class="section-heading"><div><span class="eyebrow">طمأنينة القلب</span><h2>السبحة الإلكترونية</h2></div><span class="panel-icon">◉</span></div>
+        <p class="muted">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p>
+        <button id="tasbeeh-count" class="tasbeeh-count" aria-label="زيادة التسبيح"> <strong id="tasbeeh-number">0</strong><small>اضغط للتسبيح</small></button>
+        <button id="tasbeeh-reset" class="btn btn-outline">إعادة العداد</button>
+      </article>
+    </section>
+
+    <section class="section" id="quran">
+      <div class="section-heading"><div><span class="eyebrow">مع القرآن</span><h2>آيات تضيء يومك</h2></div><span class="panel-icon">۞</span></div>
+      <div class="quran-player panel">
+        <div class="quran-selectors">
+          <label>اختر السورة<select id="surah-select"><option value="1">جارٍ تحميل السور...</option></select></label>
+          <label>اختر القارئ<select id="reciter-select">
+            <optgroup label="قراء الحرمين والسعودية">
+              <option value="Abdurrahmaan_As-Sudais_192kbps">الشيخ عبد الرحمن السديس</option>
+              <option value="Saood_ash-Shuraym_128kbps">الشيخ سعود الشريم</option>
+              <option value="MaherAlMuaiqly128kbps">الشيخ ماهر المعيقلي</option>
+              <option value="Nasser_Alqatami_128kbps">الشيخ ناصر القطامي</option>
+              <option value="Yasser_Ad-Dussary_128kbps">الشيخ ياسر الدوسري</option>
+              <option value="Ghamadi_40kbps">الشيخ سعد الغامدي</option>
+              <option value="Abu_Bakr_Ash-Shaatree_128kbps">الشيخ أبو بكر الشاطري</option>
+              <option value="Hani_Rifai_192kbps">الشيخ هاني الرفاعي</option>
+              <option value="Hudhaify_128kbps">الشيخ علي الحذيفي</option>
+              <option value="Abdullah_Basfar_192kbps">الشيخ عبد الله بصفر</option>
+              <option value="Khalid_Abdullah_al-Qahtanee_192kbps">الشيخ خالد القحطاني</option>
+              <option value="Salah_Al_Budair_128kbps">الشيخ صلاح البدير</option>
+              <option value="Khalefa_Al-Tunaiji_64kbps">الشيخ خليفة الطنيجي</option>
+              <option value="Abdullaah_3awwaad_Al-Juhaynee_128kbps">الشيخ عبد الله الجهني</option>
+            </optgroup>
+            <optgroup label="قراء مصر">
+              <option value="Minshawy_Murattal_128kbps">الشيخ محمد صديق المنشاوي – مرتل</option>
+              <option value="Minshawy_Mujawwad_192kbps">الشيخ محمد صديق المنشاوي – مجوّد</option>
+              <option value="Abdul_Basit_Murattal_192kbps">الشيخ عبد الباسط عبد الصمد – مرتل</option>
+              <option value="Abdul_Basit_Mujawwad_128kbps">الشيخ عبد الباسط عبد الصمد – مجوّد</option>
+              <option value="Husary_128kbps">الشيخ محمود خليل الحصري</option>
+              <option value="Husary_Mujawwad_128kbps">الشيخ محمود خليل الحصري – مجوّد</option>
+              <option value="Mahmoud_Ali_Al-Banna_32kbps">الشيخ محمود علي البنا</option>
+              <option value="Mohammad_al_Tablaway_128kbps">الشيخ محمد الطبلاوي</option>
+              <option value="Muhammad_Jibreel_128kbps">الشيخ محمد جبريل</option>
+            </optgroup>
+            <optgroup label="قراء آخرون">
+              <option value="Alafasy_128kbps">الشيخ مشاري العفاسي</option>
+              <option value="Abdullaah_3awwaad_Al-Juhaynee_128kbps">الشيخ عبد الله عواد الجهني</option>
+              <option value="Fares_Abbad_64kbps">الشيخ فارس عباد</option>
+            </optgroup>
+          </select></label>
+        </div>
+        <div class="quran-player-meta"><span id="surah-meta">اختر سورة وقارئًا للاستماع</span><span id="ayah-counter">—</span></div>
+        <div class="ayah-display" id="ayah-display">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <audio id="quran-audio" preload="none"></audio>
+        <div class="audio-controls">
+          <button id="ayah-prev" class="btn btn-outline" type="button">الآية السابقة</button>
+          <button id="audio-play" class="btn btn-primary" type="button">▶ تشغيل التلاوة</button>
+          <button id="ayah-next" class="btn btn-outline" type="button">الآية التالية</button>
+        </div>
+        <div class="audio-progress"><span id="audio-current">00:00</span><input id="audio-seek" type="range" min="0" max="100" value="0"><span id="audio-duration">00:00</span></div>
+        <label class="speed-label">سرعة التلاوة<select id="audio-speed"><option value="0.8">0.8×</option><option value="1" selected>عادي 1×</option><option value="1.15">1.15×</option><option value="1.25">1.25×</option></select></label>
+        <p class="muted quran-note">التلاوات تُبث عبر EveryAyah، وتحتاج إلى اتصال بالإنترنت. قد تختلف الإتاحة حسب تسجيل القارئ.</p>
+        <div id="quran-result" class="quran-result"></div>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <article class="panel">
+        <div class="section-heading"><div><span class="eyebrow">دعاء اليوم</span><h2>من جوامع الدعاء</h2></div></div>
+        <p class="dua">«اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ»</p>
+        <small class="muted">دعاء عظيم للاستعانة على الطاعة.</small>
+      </article>
+      <article class="panel">
+        <div class="section-heading"><div><span class="eyebrow">قريبًا</span><h2>استخدامات النقاط</h2></div></div>
+        <div class="soon">⭐ <span id="points-balance">0</span></div>
+        <p class="muted">هذا رصيد نقاطك المرتبط بحسابك. تحصل على 10 نقاط عند تسجيل كل صلاة بعد دخول وقتها، ولا تُحتسب الصلاة نفسها مرتين.</p>
+      </article>
+    </section>
+
+    <section class="section leaderboard">
+      <div class="section-heading"><div><span class="eyebrow">نتقدم معًا</span><h2>ترتيب المتصدرين</h2></div><span class="panel-icon">♛</span></div>
+      <div class="leaderboard-empty">جارٍ تحميل ترتيب المتصدرين من Firestore…</div>
+    </section>
+    <section class="share-row"><div><h2>شارك إنجازك</h2><p class="muted">شجّع غيرك على المحافظة على الصلاة والذكر.</p></div><button id="share" class="btn btn-primary">مشاركة إنجازي ↗</button></section>
+  </main>
+  <footer>الهُدى © <span id="year"></span> — اللهم اجعلنا من أهل ذكرك وشكرك وحسن عبادتك</footer>
+
+  <dialog id="auth-dialog">
+    <form method="dialog" class="dialog-close"><button aria-label="إغلاق">×</button></form>
+    <span class="eyebrow">مرحبًا بك في الهُدى</span><h2 id="auth-title">تسجيل الدخول</h2>
+    <label>البريد الإلكتروني<input id="email" type="email" autocomplete="email" placeholder="name@example.com"></label>
+    <label>كلمة المرور<input id="password" type="password" autocomplete="current-password" placeholder="••••••••"></label>
+    <label id="display-name-wrap" class="hidden">الاسم الذي سيظهر للآخرين<input id="display-name" type="text" maxlength="24" autocomplete="nickname" placeholder="اكتب اسمك"></label>
+    <div id="avatar-picker-wrap" class="avatar-picker-wrap hidden">
+      <span class="avatar-picker-title">اختر صورتك في المتصدرين</span>
+      <div id="avatar-picker" class="avatar-picker" role="group" aria-label="اختيار الصورة الشخصية">
+        <button type="button" class="avatar-choice selected" data-avatar="🌙" aria-label="هلال">🌙</button>
+        <button type="button" class="avatar-choice" data-avatar="⭐" aria-label="نجمة">⭐</button>
+        <button type="button" class="avatar-choice" data-avatar="🕌" aria-label="مسجد">🕌</button>
+        <button type="button" class="avatar-choice" data-avatar="📿" aria-label="مسبحة">📿</button>
+        <button type="button" class="avatar-choice" data-avatar="🌿" aria-label="غصن">🌿</button>
+        <button type="button" class="avatar-choice" data-avatar="🤍" aria-label="قلب أبيض">🤍</button>
+        <button type="button" class="avatar-choice" data-avatar="☀️" aria-label="شمس">☀️</button>
+        <button type="button" class="avatar-choice" data-avatar="🌸" aria-label="زهرة">🌸</button>
+      </div>
+      <small class="muted">يمكنك تغيير الاسم والصورة لاحقًا من إعدادات الحساب.</small>
+    </div>
+    <p class="muted">يمكنك تحديد بلدك ومدينتك من قسم مواقيت الصلاة بعد تسجيل الدخول.</p>
+    <button id="email-login" class="btn btn-primary full">دخول بالبريد</button>
+    <button id="google-login" class="btn btn-outline full">المتابعة باستخدام Google</button>
+    <button id="toggle-auth" class="text-button">ليس لديك حساب؟ أنشئ حسابًا</button>
+    <p id="auth-message" class="form-message"></p>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
